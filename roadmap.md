@@ -1,0 +1,2 @@
+- [x] Homepage revision.
+- [x] Restore confirmed telephone and address; new headings; factual photo alt text.
