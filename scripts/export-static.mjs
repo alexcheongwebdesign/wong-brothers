@@ -16,7 +16,8 @@ const LEGACY = {
   "about-us.html": "about",
   "type-of-cold-rooms.html": "cold-rooms",
   "panels.html": "technical#panels",
-  "doors.html": "doors",
+  // Straight to the doors section: GitHub Pages serves doors.html for /doors too, so pointing it at /doors would loop.
+  "doors.html": "technical#doors",
   "industrial-refrigeration-projects.html": "projects",
   "contact-us.html": "contact",
 };
