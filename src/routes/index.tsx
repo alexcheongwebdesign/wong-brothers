@@ -93,7 +93,7 @@ function Home() {
           </div>
           <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-6">
             {PROOF.map((x) => (
-              <a key={x.t} href={x.href} className="proof-card group flex flex-col">
+              <a key={x.t} href={asset(x.href)} className="proof-card group flex flex-col">
                 <div className="overflow-hidden rounded-lg bg-muted"><img src={x.img.src} alt={x.img.alt} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" /></div>
                 <div className="proof-text mt-4">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{x.label}</p>
