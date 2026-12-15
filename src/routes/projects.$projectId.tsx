@@ -65,7 +65,7 @@ function Case() {
               {!CASE_PHOTOS[p.id] && p.id === "davids-distribution-warehouse" && (
                 <figure className="sm:w-72">
                   <div className="aspect-[4/3] overflow-hidden rounded-md"><ScaleGraphic /></div>
-                  <figcaption className="mt-1 text-xs text-muted-foreground">Drawn from the job’s schedule. No photo of this job was published.</figcaption>
+                  <figcaption className="mt-1 text-xs text-muted-foreground">Floor plan drawn to scale: 135 m × 36 m, 9.5 m high.</figcaption>
                 </figure>
               )}
               <div><h2 className="text-xl font-bold">The result</h2><p className="mt-2 leading-relaxed text-muted-foreground">{p.result}</p></div>

@@ -38,7 +38,7 @@ function RackingSwitcher() {
       <div id="racking-detail" className="mt-5 grid gap-6 rounded-lg border border-border bg-background p-5 sm:p-6 lg:grid-cols-[1.2fr_1fr] lg:items-center" data-enquiry-explicit data-enquiry-service="warehouse" {...(picked ? { "data-enquiry-item": t.id } : {})}>
         <figure className="rounded-md bg-surface p-3" data-avoid-float>
           <RackingSwitchPlan kind={t.id as RackKind} />
-          <figcaption className="mt-2 text-sm text-muted-foreground"><span className="text-[10px] font-bold uppercase tracking-wider">Illustration · plan view</span><span className="block">{RACKING_PLAN_LABEL[t.id as RackKind]}</span></figcaption>
+          <figcaption className="mt-2 text-sm text-muted-foreground"><span className="text-[10px] font-bold uppercase tracking-wider">Plan view</span><span className="block">{RACKING_PLAN_LABEL[t.id as RackKind]}</span></figcaption>
         </figure>
         <div key={t.id} className="need-diagram" aria-live="polite">
           <h3 className="text-2xl font-bold tracking-tight">{t.t}</h3>

@@ -155,7 +155,7 @@ function ClientGalleries() {
 
 const INDEX: Record<string, { name: string; label: string; fact: string; caption: string; portrait?: boolean }> = {
   "nitto-denko-asrs": { name: "Nitto Denko", label: "Automated cold store", fact: "1,300 pallets", caption: "Inside, an automated crane reaches every pallet in the tall racks; outside, the 21.9 m building, 2004.", portrait: true },
-  "davids-distribution-warehouse": { name: "David's Distribution", label: "Turnkey warehouse", fact: "46,000 m³", caption: "Drawn from the job’s schedule. No photo of this job was published." },
+  "davids-distribution-warehouse": { name: "David's Distribution", label: "Turnkey warehouse", fact: "46,000 m³", caption: "Floor plan drawn to scale: 135 m × 36 m, 9.5 m high." },
   "kg-pastry-cold-store": { name: "KG Pastry", label: "Frozen store", fact: "−20 °C", caption: "The parallel screw compressor rack." },
   "maldives-food-processing": { name: "Maldives", label: "Tuna processing", fact: "Running in five months", caption: "Refrigeration plant on the island." },
 };

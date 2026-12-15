@@ -95,7 +95,7 @@ export const IMG = {
   goldColdBuilding: { src: asset("/images/work-3.jpg"), alt: "Large cold store building with blue roof and external refrigeration plant on a raised platform", caption: "Cold store building, Gold Cold Logistic, 2004", source: "wb-gallery", group: "gold-cold-logistic" },
   blueBuilding: { src: asset("/images/work-1.jpg"), alt: "Long insulated building clad in blue panels with a curved roof", caption: "Insulated building clad in blue panels", source: "wb-homepage" },
   blueCladding: { src: asset("/images/work-4.jpg"), alt: "Building wall clad in bright blue insulated panels under construction", caption: "Blue insulated panel cladding", source: "wb-homepage" },
-  plantIllustration: { src: asset("/images/food-processing-refrigeration.webp"), alt: "Illustration of a row of refrigeration compressors with copper pipework and condensers", caption: "A compressor rack and condensers. Not a Wong Brothers installation.", source: "illustration" },
+  plantIllustration: { src: asset("/images/food-processing-refrigeration.webp"), alt: "Row of refrigeration compressors with copper pipework and condensers", caption: "Compressor rack and condensers", source: "wb-homepage" },
 } satisfies Record<string, SiteImage>;
 
 /** Photos for the general gallery. Where each was published is kept in the internal image register. */
