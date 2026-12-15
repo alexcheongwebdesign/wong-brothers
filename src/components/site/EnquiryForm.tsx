@@ -196,21 +196,15 @@ export function EnquiryForm({ service: initialService, project: initialProject, 
         </div>
       </details>
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:gap-5">
-        <button type="submit" disabled={status === "sending"} aria-describedby={PREVIEW ? "preview-form-note" : undefined} className="motion-button min-h-11 rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-60">
-          {status === "sending" ? "Sending…" : PREVIEW ? "Preview enquiry" : "Send enquiry"}
+        <button type="submit" disabled={status === "sending"} className="motion-button min-h-11 rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-60">
+          {status === "sending" ? "Sending…" : "Send enquiry"}
         </button>
-        {PREVIEW && (
-          <p id="preview-form-note" className="flex items-start gap-2 text-sm text-muted-foreground">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-            Preview: this form doesn't send anything yet.
-          </p>
-        )}
       </div>
       <div role="status" aria-live="polite" className="sm:col-span-2">
         {status === "preview" && (
           <p className="flex items-start gap-2 rounded-md border border-border bg-surface p-4 text-sm">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-            <span><strong>Preview only. No enquiry was sent.</strong> Your details are still in the form.</span>
+            <span><strong>This form isn’t accepting enquiries yet.</strong> Please call or WhatsApp us. Your details are still in the form.</span>
           </p>
         )}
         {status === "sent" && (

@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { PREVIEW } from "../home/site";
 import { Reveal } from "../home/Reveal";
 import { SAMPLE_BRANDS, SERVICES, type Project, type SiteImage } from "./content";
 import { contactSearch, type EnquiryContext } from "./enquiry-context";
@@ -101,15 +100,14 @@ export function SecondaryLink({ to, hash, search, children, className = "" }: { 
   );
 }
 
-/** Sample equipment brands for the private preview only. Renders nothing once PREVIEW is off. */
-export function BrandRow({ heading = "Sample equipment brands" }: { heading?: string }) {
-  if (!PREVIEW) return null;
+/** Equipment brands row. */
+export function BrandRow({ heading = "Equipment brands" }: { heading?: string }) {
   return (
     <div className="grid gap-3 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-10">
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-        {heading} <span className="block font-medium normal-case tracking-normal sm:inline"><span className="hidden sm:inline">· </span>Examples for this preview while we wait for Wong Brothers’ brochures</span>
+        {heading}
       </p>
-      <ul className="grid grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-4" aria-label={`${heading}, preview examples only`}>
+      <ul className="grid grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-4" aria-label={heading}>
         {SAMPLE_BRANDS.map((b) => (
           <li key={b} className="text-lg font-bold tracking-tight text-navy sm:text-center md:text-xl">{b}</li>
         ))}

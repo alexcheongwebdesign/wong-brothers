@@ -7,7 +7,6 @@ import { Container, EnquireLink, EnquiryBand, Photo, PrimaryLink, SecondaryLink 
 import { Disclosure } from "@/components/site/Disclosure";
 import { CASE_PHOTOS } from "@/components/site/wb-media";
 import { APPLICATIONS, IMG, SAMPLE_BRANDS, STEPS } from "@/components/site/content";
-import { PREVIEW } from "@/components/home/site";
 import { pageHead } from "@/components/site/seo";
 import { motionReduced } from "@/components/home/Reveal";
 
@@ -105,10 +104,10 @@ function Home() {
             ))}
           </div>
 
-          {PREVIEW && (
+          {(
             <div className="brand-strip mt-12 pt-6">
-              <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-navy">Sample brands for this preview</h3>
-              <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-4" aria-label="Sample equipment brands, preview only">
+              <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-navy">Equipment brands</h3>
+              <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-4" aria-label="Equipment brands">
                 {SAMPLE_BRANDS.map((b) => <li key={b} className="text-xl font-bold tracking-tight text-foreground/80">{b}</li>)}
               </ul>
             </div>

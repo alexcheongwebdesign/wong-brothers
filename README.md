@@ -29,7 +29,7 @@ Double-click `start-preview.cmd`: it installs dependencies the first time, build
 
 ## Preview vs launch
 
-`PREVIEW = true` in `src/components/home/site.ts` shows the preview banner and the sample brand row, and the form only says "Preview only. No enquiry was sent." Before launch: set `PREVIEW = false`, remove `noindex, nofollow` in `src/routes/__root.tsx`, replace or drop the sample brands, and set `WEB3FORMS_KEY` (or leave it empty for the WhatsApp/email hand-off).
+`PREVIEW = true` in `src/components/home/site.ts` keeps the form from sending: on submit it asks the visitor to call or WhatsApp instead. Before launch: set `PREVIEW = false`, remove `noindex, nofollow` in `src/routes/__root.tsx`, confirm the equipment brands, and set `WEB3FORMS_KEY` (or leave it empty for the WhatsApp/email hand-off).
 
 ## Hosting on GitHub Pages (current preview)
 

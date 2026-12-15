@@ -1,10 +1,10 @@
 import { asset } from "@/lib/base";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, Clock, Info, MapPin, Menu, Phone, X } from "lucide-react";
+import { ChevronDown, Clock, MapPin, Menu, Phone, X } from "lucide-react";
 import { contactSearch, usePageContext, whatsappHref } from "./enquiry-context";
 import { GROUP_COMPANY } from "./content";
-import { ADDRESS, BRAND, COMPANY, DIRECTIONS_HREF, EMAIL, HOURS, NAV, PHONE_HREF, PHONE_LABEL, PREVIEW, REGISTRATION, SOLUTIONS } from "../home/site";
+import { ADDRESS, BRAND, COMPANY, DIRECTIONS_HREF, EMAIL, HOURS, NAV, PHONE_HREF, PHONE_LABEL, REGISTRATION, SOLUTIONS } from "../home/site";
 
 export function Wordmark({ footer = false }: { footer?: boolean }) {
   return (
@@ -154,17 +154,6 @@ function Header() {
   );
 }
 
-function PreviewNote() {
-  if (!PREVIEW) return null;
-  return (
-    <div className="border-b border-border bg-ice-soft">
-      <p className="mx-auto flex max-w-[1200px] items-center gap-2 px-5 py-1.5 text-xs font-medium text-navy">
-        <Info className="h-3.5 w-3.5 shrink-0" aria-hidden />
-        <span>Private preview · Form disabled</span>
-      </p>
-    </div>
-  );
-}
 
 function Footer() {
   const path = useRouterState({ select: (s) => s.location.pathname });
@@ -313,7 +302,6 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen overflow-x-clip bg-background text-foreground">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:px-4 focus:py-2">Skip to content</a>
-      <PreviewNote />
       <Header />
       <main id="main">{children}</main>
       <Footer />
