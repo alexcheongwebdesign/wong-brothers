@@ -1,4 +1,5 @@
 import { asset } from "@/lib/base";
+import { setLang, useLang } from "@/lib/i18n";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown, Clock, MapPin, Menu, Phone, X } from "lucide-react";
@@ -107,6 +108,7 @@ function Header() {
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-2">
+          <LanguageSwitch className="hidden sm:inline-flex" />
           {!onContact && (
             <Link to="/contact" search={contactSearch(ctx)} className="motion-button inline-flex min-h-11 items-center rounded-md bg-primary px-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 sm:px-4">
               <span className="sm:hidden">Quote</span><span className="hidden sm:inline">Request a quote</span>
@@ -126,8 +128,9 @@ function Header() {
         </div>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background lg:hidden">
+        <nav id="mobile-nav" aria-label="Mobile menu" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background lg:hidden">
           <div className="mx-auto max-w-[1200px] px-5 py-2">
+            <LanguageSwitch className="my-2 inline-flex sm:hidden" />
             <Link to="/" onClick={close} className={mobileLink} activeOptions={{ exact: true }} activeProps={{ className: "text-primary", "aria-current": "page" }}>Home</Link>
             <p className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Solutions</p>
             <ul className="border-l-2 border-ice pl-4">
@@ -154,6 +157,29 @@ function Header() {
   );
 }
 
+
+/** EN | 中文 switch. Each label is written in its own language and is never translated. */
+function LanguageSwitch({ className = "" }: { className?: string }) {
+  const lang = useLang();
+  const opt = (l: "en" | "zh", label: string, name: string) => (
+    <button
+      type="button"
+      lang={l === "zh" ? "zh-Hans" : "en"}
+      aria-pressed={lang === l}
+      aria-label={name}
+      onClick={() => setLang(l)}
+      className={`min-h-9 min-w-9 rounded px-2 text-sm font-semibold transition-colors ${lang === l ? "bg-navy text-navy-foreground" : "text-muted-foreground hover:text-foreground"}`}
+    >
+      {label}
+    </button>
+  );
+  return (
+    <div data-i18n-skip role="group" aria-label="Language / 语言" className={`items-center gap-0.5 rounded-md border border-border p-0.5 ${className}`}>
+      {opt("en", "EN", "English")}
+      {opt("zh", "中文", "中文（简体）")}
+    </div>
+  );
+}
 
 function Footer() {
   const path = useRouterState({ select: (s) => s.location.pathname });
